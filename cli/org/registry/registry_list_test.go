@@ -23,6 +23,7 @@ import (
 	"strings"
 	"testing"
 
+	"charm.land/lipgloss/v2"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 	"github.com/urfave/cli/v3"
@@ -59,6 +60,11 @@ func TestRegistryDefaultFormat(t *testing.T) {
 			stdout := os.Stdout
 			os.Stdout = file
 			defer func() { os.Stdout = stdout }()
+
+			// lipgloss keeps the stdout from the start of the process
+			forward := lipgloss.Writer.Forward
+			lipgloss.Writer.Forward = file
+			defer func() { lipgloss.Writer.Forward = forward }()
 
 			argv := append([]string{"woodpecker-cli", "--server", server.URL, "--token", "x"}, strings.Fields(args)...)
 			require.NoError(t, root.Run(t.Context(), argv))

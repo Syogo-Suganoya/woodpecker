@@ -17,10 +17,10 @@ package log
 import (
 	"context"
 	"fmt"
-	"os"
 	"strconv"
 	"text/template"
 
+	"charm.land/lipgloss/v2"
 	"github.com/urfave/cli/v3"
 
 	"go.woodpecker-ci.org/woodpecker/v3/cli/internal"
@@ -82,7 +82,7 @@ func pipelineLog(client woodpecker.Client, repoID, number int64) error {
 
 	for _, workflow := range pipeline.Workflows {
 		for _, step := range workflow.Children {
-			if err := tmpl.Execute(os.Stdout, map[string]any{"workflow": workflow, "step": step}); err != nil {
+			if err := tmpl.Execute(lipgloss.Writer, map[string]any{"workflow": workflow, "step": step}); err != nil {
 				return err
 			}
 			err := stepLog(client, repoID, number, step.ID)

@@ -16,9 +16,9 @@ package repo
 
 import (
 	"context"
-	"os"
 	"text/template"
 
+	"charm.land/lipgloss/v2"
 	"github.com/urfave/cli/v3"
 
 	"go.woodpecker-ci.org/woodpecker/v3/cli/common"
@@ -60,7 +60,7 @@ func repoSync(ctx context.Context, c *cli.Command) error {
 		if org != "" && org != repo.Owner {
 			continue
 		}
-		if err := tmpl.Execute(os.Stdout, repo); err != nil {
+		if err := tmpl.Execute(lipgloss.Writer, repo); err != nil {
 			return err
 		}
 	}

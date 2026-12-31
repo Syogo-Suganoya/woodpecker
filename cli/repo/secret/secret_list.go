@@ -16,10 +16,10 @@ package secret
 
 import (
 	"context"
-	"os"
 	"strings"
 	"text/template"
 
+	"charm.land/lipgloss/v2"
 	"github.com/urfave/cli/v3"
 
 	"go.woodpecker-ci.org/woodpecker/v3/cli/common"
@@ -63,7 +63,7 @@ func secretList(ctx context.Context, c *cli.Command) error {
 		return err
 	}
 	for _, secret := range list {
-		if err := tmpl.Execute(os.Stdout, secret); err != nil {
+		if err := tmpl.Execute(lipgloss.Writer, secret); err != nil {
 			return err
 		}
 	}
