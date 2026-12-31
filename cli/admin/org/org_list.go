@@ -16,10 +16,10 @@ package org
 
 import (
 	"context"
-	"os"
 	"strings"
 	"text/template"
 
+	"charm.land/lipgloss/v2"
 	"github.com/urfave/cli/v3"
 
 	"go.woodpecker-ci.org/woodpecker/v3/cli/common"
@@ -66,7 +66,7 @@ func orgList(ctx context.Context, c *cli.Command) error {
 	}
 
 	for _, org := range list {
-		if err := tmpl.Execute(os.Stdout, org); err != nil {
+		if err := tmpl.Execute(lipgloss.Writer, org); err != nil {
 			return err
 		}
 	}

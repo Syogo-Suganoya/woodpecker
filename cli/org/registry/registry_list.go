@@ -16,9 +16,9 @@ package registry
 
 import (
 	"context"
-	"os"
 	"text/template"
 
+	"charm.land/lipgloss/v2"
 	"github.com/urfave/cli/v3"
 
 	"go.woodpecker-ci.org/woodpecker/v3/cli/common"
@@ -62,7 +62,7 @@ func registryList(ctx context.Context, c *cli.Command) error {
 		return err
 	}
 	for _, registry := range list {
-		if err := tmpl.Execute(os.Stdout, registry); err != nil {
+		if err := tmpl.Execute(lipgloss.Writer, registry); err != nil {
 			return err
 		}
 	}

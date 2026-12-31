@@ -17,9 +17,9 @@ package pipeline
 import (
 	"context"
 	"fmt"
-	"os"
 	"text/template"
 
+	"charm.land/lipgloss/v2"
 	"github.com/urfave/cli/v3"
 
 	"go.woodpecker-ci.org/woodpecker/v3/cli/common"
@@ -56,7 +56,7 @@ func pipelineQueue(ctx context.Context, c *cli.Command) error {
 	}
 
 	for _, pipeline := range pipelines {
-		if err := tmpl.Execute(os.Stdout, pipeline); err != nil {
+		if err := tmpl.Execute(lipgloss.Writer, pipeline); err != nil {
 			return err
 		}
 	}

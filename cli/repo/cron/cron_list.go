@@ -16,9 +16,9 @@ package cron
 
 import (
 	"context"
-	"os"
 	"text/template"
 
+	"charm.land/lipgloss/v2"
 	"github.com/urfave/cli/v3"
 
 	"go.woodpecker-ci.org/woodpecker/v3/cli/common"
@@ -63,7 +63,7 @@ func cronList(ctx context.Context, c *cli.Command) error {
 		return err
 	}
 	for _, cron := range list {
-		if err := tmpl.Execute(os.Stdout, cron); err != nil {
+		if err := tmpl.Execute(lipgloss.Writer, cron); err != nil {
 			return err
 		}
 	}
